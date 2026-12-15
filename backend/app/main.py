@@ -2,8 +2,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import router
 from app.api.analytics import router as analytics_router
+from app.api.routes import router
 from app.core.config import settings
 
 app = FastAPI(

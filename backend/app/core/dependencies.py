@@ -7,7 +7,6 @@ from app.core.tokens import decode_access_token
 from app.db.database import get_db
 from app.db.models import User
 
-
 bearer_scheme = HTTPBearer()
 
 

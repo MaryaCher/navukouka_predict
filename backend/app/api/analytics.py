@@ -1,18 +1,15 @@
+from itertools import combinations
 from pathlib import Path
 from typing import Any
-from itertools import combinations
-from fastapi import Response
-from app.services.pdf_report import build_analytics_report
-
 
 import pandas as pd
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import require_user
 from app.db.database import get_db
-from app.db.models import User, ModelVersion, PredictionHistory
-
+from app.db.models import ModelVersion, PredictionHistory, User
+from app.services.pdf_report import build_analytics_report
 
 router = APIRouter()
 

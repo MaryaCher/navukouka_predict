@@ -1,57 +1,47 @@
+from io import BytesIO
 from pathlib import Path
-from fastapi import APIRouter, Depends, HTTPException, status, File, Form, UploadFile
-from sqlalchemy import select, or_
+
+import pandas as pd
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session, joinedload
-from datetime import datetime
-from app.schemas.training import ModelListItem, ModelListResponse
-from app.core.dependencies import get_current_user
+
+from app.core.dependencies import (
+    get_current_user,
+    require_admin,
+    require_user,
+)
 from app.core.security import hash_password, verify_password
 from app.core.tokens import create_access_token
 from app.db.database import get_db
-from app.db.models import Role, User, PredictionHistory, ModelVersion
-from app.schemas.training import TrainingResponse
-from app.schemas.auth import (
-    RegisterRequest,
-    LoginRequest,
-    UserResponse,
-    TokenResponse,
-)
-from app.schemas.prediction import PredictionRequest, PredictionResponse
-from app.services.ml_client import get_prediction
-from app.services.training_client import train_model as call_training_service
-from app.schemas.prediction import (
-    PredictionRequest,
-    PredictionResponse,
-    PredictionHistoryItem,
-    PredictionHistoryResponse,
-    BatchPredictionResponse
-)
-from app.core.dependencies import (
-    get_current_user,
-    require_user,
-    require_admin,
-)
-from fastapi import Query
-from app.core.dependencies import require_admin
-from app.schemas.admin import (
-    AdminUserItem,
-    AdminUserListResponse,
-    UpdateUserStatusRequest,
-    UpdateUserRoleRequest,
-    AdminPredictionItem,
-    AdminPredictionListResponse,
-)
+from app.db.models import ModelVersion, PredictionBatch, PredictionHistory, Role, User
 from app.schemas.admin import (
     AdminModelItem,
     AdminModelListResponse,
+    AdminPredictionItem,
+    AdminPredictionListResponse,
+    AdminUserItem,
+    AdminUserListResponse,
+    UpdateUserRoleRequest,
+    UpdateUserStatusRequest,
 )
-
-from io import BytesIO
-
-import pandas as pd
-
-from app.db.models import PredictionBatch
+from app.schemas.auth import (
+    LoginRequest,
+    RegisterRequest,
+    TokenResponse,
+    UserResponse,
+)
+from app.schemas.prediction import (
+    BatchPredictionResponse,
+    PredictionHistoryItem,
+    PredictionHistoryResponse,
+    PredictionRequest,
+    PredictionResponse,
+)
+from app.schemas.training import ModelListItem, ModelListResponse, TrainingResponse
 from app.services.batch_prediction_client import predict_batch
+from app.services.ml_client import get_prediction
+from app.services.training_client import train_model as call_training_service
 
 BASE_STORAGE_DIR = Path("storage")
 MODEL_STORAGE_DIR = BASE_STORAGE_DIR / "models"

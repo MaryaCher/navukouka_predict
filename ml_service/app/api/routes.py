@@ -1,14 +1,13 @@
 from io import BytesIO
 from typing import Any
 
-from pydantic import BaseModel
 import pandas as pd
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from pydantic import BaseModel
 
 from app.services.prediction_service import PredictionService
 from app.services.training_service import TrainingService
 from app.services.validation_service import DatasetValidationError
-
 
 router = APIRouter()
 
