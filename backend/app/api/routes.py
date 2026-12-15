@@ -42,7 +42,9 @@ from app.schemas.training import ModelListItem, ModelListResponse, TrainingRespo
 from app.services.batch_prediction_client import predict_batch
 from app.services.ml_client import get_prediction
 from app.services.training_client import train_model as call_training_service
+import logging
 
+logger = logging.getLogger(__name__)
 BASE_STORAGE_DIR = Path("storage")
 MODEL_STORAGE_DIR = BASE_STORAGE_DIR / "models"
 
@@ -65,6 +67,7 @@ def register(
     data: RegisterRequest,
     db: Session = Depends(get_db),
 ) -> UserResponse:
+    logger.info("Register attempt: username=%s", data.username)
     existing_user = db.scalar(
         select(User).where(User.username == data.username)
     )
@@ -102,7 +105,7 @@ def register(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Не удалось зарегистрировать пользователя",
         )
-
+    logger.info("User registered: id=%s username=%s", user.id, user.username)
     return UserResponse(
         id=user.id,
         username=user.username,
@@ -119,6 +122,7 @@ def login(
     data: LoginRequest,
     db: Session = Depends(get_db),
 ) -> TokenResponse:
+
     user = db.scalar(
         select(User)
         .options(joinedload(User.role))
@@ -133,6 +137,7 @@ def login(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Неверное имя пользователя или пароль",
         )
+        logger.warning("Login failed: username=%s", data.username)
 
     if not user.is_active:
         raise HTTPException(
@@ -141,7 +146,7 @@ def login(
         )
 
     access_token = create_access_token(user.id)
-
+    logger.info("Login success: user_id=%s", user.id)
     return TokenResponse(
         access_token=access_token,
         token_type="bearer",
@@ -227,7 +232,7 @@ async def predict(
         probability=float(result["probability"]),
         prediction=int(result["prediction"]),
     )
-
+    logger.info("Predict: user_id=%s model_id=%s prob=%.3f", ...)
     try:
         db.add(history)
         db.commit()
@@ -305,7 +310,7 @@ async def train_user_model(
                 target_column=result["target_column"],
                 status="ready",
             )
-
+            logger.info("Train: user_id=%s target=%s accepted=%s", ...)
             db.add(record)
             db.commit()
             db.refresh(record)
@@ -541,7 +546,7 @@ async def create_batch_prediction(
             successful_records=0,
             failed_records=0,
         )
-
+        logger.info("Batch: user_id=%s records=%d status=%s", ...)
         db.add(batch)
         db.commit()
         db.refresh(batch)
