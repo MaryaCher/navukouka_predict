@@ -1,6 +1,7 @@
+import logging
 from io import BytesIO
 from pathlib import Path
-import logging
+
 import pandas as pd
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 from sqlalchemy import or_, select
@@ -42,7 +43,6 @@ from app.schemas.training import ModelListItem, ModelListResponse, TrainingRespo
 from app.services.batch_prediction_client import predict_batch
 from app.services.ml_client import get_prediction
 from app.services.training_client import train_model as call_training_service
-
 
 logger = logging.getLogger(__name__)
 BASE_STORAGE_DIR = Path("storage")
