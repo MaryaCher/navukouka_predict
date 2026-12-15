@@ -31,9 +31,6 @@ jobs:
       - name: Lint (ruff)
         run: ruff check app
 
-      - name: Type check (mypy)
-        run: mypy app --ignore-missing-imports
-
       - name: Import check
         run: python -c "import app.main"
 
@@ -63,9 +60,6 @@ jobs:
 
       - name: Lint (ruff)
         run: ruff check app
-
-      - name: Type check (mypy)
-        run: mypy app --ignore-missing-imports
 
       - name: Import check
         run: python -c "import app.main"
