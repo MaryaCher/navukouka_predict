@@ -6,9 +6,7 @@ from app.core.config import settings
 from app.storage.model_storage import ModelStorage
 
 
-#загрузка модели
-
-class PredictionService:
+class PredictionService: #загрузка модели
     def __init__(
         self,
         model_id: str | None = None,
