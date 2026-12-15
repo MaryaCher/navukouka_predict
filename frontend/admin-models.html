@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модели пользователей — NAVUKOUKA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="templatemo-axis-industrial.css">
+    <link rel="stylesheet" href="css/users.css">
+    <link rel="stylesheet" href="css/admin-models.css">
+
+    <script src="js/admin-models.js?v=1" defer></script>
+</head>
+
+<body class="train-page users-page admin-models-page">
+
+<header class="train-header">
+    <a href="index.html" class="train-logo">
+        <span class="train-logo-mark">N</span>
+        <span>NAVUKOUKA</span>
+    </a>
+
+    <nav class="train-nav">
+        <span class="admin-nav-label">
+            <span class="status-dot"></span>
+            Панель администратора
+        </span>
+        <a href="users.html">Пользователи</a>
+        <a href="admin-predictions.html" class="active">Прогнозы</a>
+        <a href="admin-models.html">Модели</a>
+        <button class="nav-logout" id="logoutButton" type="button">
+            Выйти
+        </button>
+    </nav>
+</header>
+
+<main class="train-container users-container">
+
+    <section class="users-intro">
+        <div class="intro-copy">
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                ADMINISTRATION / MODEL REGISTRY
+            </div>
+
+            <h1>Модели<br>пользователей<span class="accent-dot">.</span></h1>
+
+            <p>
+                Все обученные модели системы: кто создал, когда,
+                для какой целевой переменной и с какими метриками качества.
+            </p>
+        </div>
+
+        <div class="intro-number">
+            <span class="intro-number-label">CONTROL PANEL</span>
+            <span class="intro-number-value">03</span>
+            <span class="intro-number-caption">MODEL REGISTRY</span>
+        </div>
+    </section>
+
+    <section class="users-stats">
+        <article class="stat-card">
+            <span class="stat-label">ВСЕГО МОДЕЛЕЙ</span>
+            <strong class="stat-value" id="totalModels">—</strong>
+            <span class="stat-description">Записей в реестре</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">ГОТОВЫЕ</span>
+            <strong class="stat-value" id="readyModels">—</strong>
+            <span class="stat-description">Статус ready</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">НА СТРАНИЦЕ</span>
+            <strong class="stat-value" id="visibleModels">—</strong>
+            <span class="stat-description">Показано сейчас</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">ПОЛЬЗОВАТЕЛЕЙ</span>
+            <strong class="stat-value" id="uniqueOwners">—</strong>
+            <span class="stat-description">Создали модели</span>
+        </article>
+    </section>
+
+    <section class="users-section">
+        <div class="section-heading">
+            <div>
+                <span class="step-number">01 / REGISTRY</span>
+                <h2>Реестр моделей</h2>
+                <p>Просмотр и фильтрация моделей всех пользователей.</p>
+            </div>
+
+            <button class="refresh-button" id="refreshButton" type="button">
+                <span class="refresh-icon">↻</span>
+                Обновить
+            </button>
+        </div>
+
+        <div class="users-toolbar admin-models-toolbar">
+            <div class="search-field">
+                <label for="searchInput">ПОИСК</label>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Пользователь, версия модели или целевая переменная..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="filter-field">
+                <label for="statusFilter">СТАТУС</label>
+                <select id="statusFilter">
+                    <option value="">Все статусы</option>
+                    <option value="ready">Готова</option>
+                    <option value="training">Обучается</option>
+                    <option value="failed">Ошибка</option>
+                </select>
+            </div>
+
+            <button class="reset-button" id="resetFiltersButton" type="button">
+                Сбросить
+            </button>
+        </div>
+
+        <div class="users-table-wrapper">
+            <table class="users-table admin-models-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>ВЕРСИЯ</th>
+                        <th>ПОЛЬЗОВАТЕЛЬ</th>
+                        <th>ЦЕЛЕВАЯ ПЕРЕМЕННАЯ</th>
+                        <th>ДАТА</th>
+                        <th>СТАТУС</th>
+                        <th>МЕТРИКИ</th>
+                    </tr>
+                </thead>
+
+                <tbody id="modelsTableBody">
+                    <tr>
+                        <td colspan="7" class="table-message">
+                            Загрузка моделей...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="emptyState" class="admin-models-empty" hidden>
+            <div class="analytics-empty-number">00</div>
+            <div>
+                <h3>Моделей пока нет</h3>
+                <p>Как только пользователи начнут обучать модели, они появятся в этом реестре.</p>
+            </div>
+        </div>
+
+        <div class="table-footer">
+            <span id="tableInfo">Ожидание данных...</span>
+
+            <div class="pagination">
+                <button id="prevPageButton" type="button" disabled>
+                    ← Назад
+                </button>
+
+                <span id="pageInfo">Страница 1</span>
+
+                <button id="nextPageButton" type="button" disabled>
+                    Далее →
+                </button>
+            </div>
+        </div>
+
+        <div class="users-message" id="modelsMessage" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="users-footer">
+        <span>NAVUKOUKA / ADMINISTRATOR INTERFACE</span>
+        <span>MODEL REGISTRY SYSTEM</span>
+    </footer>
+
+</main>
+
+</body>
+</html>

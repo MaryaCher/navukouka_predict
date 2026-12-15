@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Вход — navukouka</title>
+    <meta name="description" content="Вход в систему navukouka Predictive Analytics.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/templatemo-axis-industrial.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/train.css">
+    <script src="js/auth.js?v=2" defer></script>
+</head>
+<body class="auth-page">
+
+    <header class="auth-header">
+        <a class="train-logo" href="index.html">
+        <span class="train-logo-mark">N</span>
+        NAVUKOUKA
+    </a>
+        <span class="auth-product">PREDICTIVE ANALYTICS</span>
+        <a class="auth-home" href="index.html">На главную ↗</a>
+    </header>
+
+    <main class="auth-main">
+        <section class="auth-panel">
+            <div class="auth-eyebrow">
+                <span class="auth-dot"></span>
+                ДОСТУП К СИСТЕМЕ / 02
+            </div>
+
+            <h1>С возвращением<span>.</span></h1>
+
+            <p class="auth-description">
+                Войди в аккаунт, чтобы продолжить работу
+                с данными и моделями машинного обучения.
+            </p>
+
+            <form id="loginForm" class="auth-form" novalidate>
+                <label for="username">Имя пользователя</label>
+                <input
+                    id="username"
+                    name="username"
+                    type="text"
+                    placeholder="Твоё имя пользователя"
+                    minlength="3"
+                    maxlength="100"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Пароль</label>
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="Введи пароль"
+                    maxlength="128"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <p id="authMessage" class="auth-message"
+                   role="alert" aria-live="polite"></p>
+
+                <button class="auth-submit" type="submit">
+                    Войти в систему <span>→</span>
+                </button>
+            </form>
+
+            <div class="auth-switch">
+                Ещё нет аккаунта?
+                <a href="register.html">Зарегистрироваться</a>
+            </div>
+        </section>
+
+        <aside class="auth-aside">
+            <span class="aside-index">NAVUKOUKA / 002</span>
+            <div class="aside-graphic" aria-hidden="true">
+                <div class="graphic-ring ring-one"></div>
+                <div class="graphic-ring ring-two"></div>
+                <div class="graphic-core">N+</div>
+                <span class="graphic-label label-one">DATA</span>
+                <span class="graphic-label label-two">MODEL</span>
+                <span class="graphic-label label-three">PREDICT</span>
+            </div>
+            <h2>Продолжай<br>исследовать.</h2>
+            <p>Загружай данные, обучай модели и получай прогнозы на основе машинного обучения.</p>
+            <div class="aside-footer">
+                <span>AUTH / LOGIN</span>
+                <span>2026 © NAVUKOUKA</span>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="auth-footer">
+        <span>navukouka — Predictive Analytics System</span>
+        <span>DATA → MODEL → PREDICTION</span>
+    </footer>
+
+</body>
+</html>

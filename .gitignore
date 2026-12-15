@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Env
+.env
+*.env
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Данные и модели 
+ml_service/models/
+ml_service/data/
+backend/storage/
+*.cbm
+*.csv
+
+# Логи
+*.log

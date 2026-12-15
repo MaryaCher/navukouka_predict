@@ -1,0 +1,730 @@
+/* ============================================================
+   NAVUKOUKA ANALYTICS
+   ============================================================ */
+
+.analytics-page {
+    --analytics-accent: #19D3C5;
+    --analytics-ink: #111111;
+    --analytics-muted: #626262;
+    --analytics-surface: #F5F5F0;
+    --analytics-border: 2px solid var(--analytics-ink);
+    --analytics-shadow: 5px 5px 0 var(--analytics-ink);
+}
+
+.analytics-page [hidden] {
+    display: none !important;
+}
+
+.analytics-container {
+    padding-bottom: 24px;
+}
+
+.analytics-intro .intro-copy {
+    max-width: 900px;
+}
+
+.analytics-intro .intro-copy p {
+    max-width: 680px;
+}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+
+.analytics-control-section,
+.analytics-mode-section,
+.analytics-section {
+    margin-top: 52px;
+}
+
+.analytics-section {
+    scroll-margin-top: 120px;
+}
+
+.analytics-control-section .section-heading,
+.analytics-mode-section .section-heading,
+.analytics-section > .section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 22px;
+}
+
+.analytics-control-section .section-heading h2,
+.analytics-mode-section .section-heading h2,
+.analytics-section > .section-heading h2 {
+    margin: 8px 0 0;
+    font-size: clamp(25px, 3vw, 38px);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -1.4px;
+}
+
+.analytics-control-section .section-heading > p,
+.analytics-mode-section .section-heading > p,
+.analytics-section > .section-heading > p {
+    margin: 0 0 4px;
+    color: var(--analytics-muted);
+    font-size: 14px; /* Увеличили */
+}
+
+/* ИСПРАВЛЕНИЕ ПЛАШКИ С ТЕКСТОМ (Картинка 3) */
+/* Фикс заголовков (теперь не разрываются и не вылезают) */
+.analytics-section .step-number,
+.analytics-summary-title {
+    display: inline-block;
+    padding: 6px 10px;
+    background: var(--analytics-accent);
+    color: var(--analytics-ink);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    border: 2px solid var(--analytics-ink);
+}
+
+/* Возвращаем 3 колонки для карточек режимов */
+.analytics-mode-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+/* Настройка деталей (Техническая информация) */
+.analytics-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Прижимаем к левому краю */
+    gap: 16px;
+    padding: 20px 22px;
+    cursor: pointer;
+    list-style: none;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.analytics-summary-desc {
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--analytics-muted);
+}
+
+/* ЕЩЕ БОЛЬШЕ ШРИФТ ВЫВОДОВ */
+.analytics-insight {
+    border-left: 8px solid var(--analytics-accent);
+    background: #FFFFFF;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.08);
+    padding: 30px 30px 30px 80px; /* Добавили воздуха */
+    min-height: 190px;
+}
+
+.analytics-insight-number {
+    font-size: 15px; /* Увеличили номер */
+    padding: 6px 10px;
+    background: var(--analytics-surface);
+    left: 24px;
+    top: 30px;
+}
+
+.analytics-insight p {
+    font-size: 18px; /* БЫЛО 16px, СТАЛО 18px */
+    line-height: 1.75;
+    font-weight: 500; /* Сделали текст чуть плотнее */
+}
+
+/* ============================================================
+   CONTROL PANEL
+   ============================================================ */
+
+.analytics-control-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 40px;
+    align-items: end;
+}
+
+.analytics-control-copy {
+    max-width: 680px;
+}
+
+.analytics-control-copy h3 {
+    margin: 0 0 10px;
+    font-size: clamp(21px, 2.4vw, 29px);
+    letter-spacing: -0.8px;
+}
+
+.analytics-control-copy p {
+    margin: 0;
+    color: var(--analytics-muted);
+    line-height: 1.65;
+    font-size: 15px;
+}
+
+.analytics-model-control {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.analytics-model-control label,
+.analytics-feature-selector label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--analytics-ink);
+}
+
+.analytics-model-control select,
+.analytics-feature-selector select {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 14px;
+    border: var(--analytics-border);
+    border-radius: 0;
+    background: #FFFFFF;
+    color: var(--analytics-ink);
+    font-family: "Space Grotesk", Arial, sans-serif;
+    font-size: 15px;
+    outline: none;
+}
+
+.analytics-model-control select:focus,
+.analytics-feature-selector select:focus {
+    outline: 2px solid var(--analytics-accent);
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   METRICS (КАРТОЧКИ С ЦИФРАМИ)
+   ============================================================ */
+
+.analytics-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.analytics-metric-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 175px;
+    padding: 22px;
+    border: var(--analytics-border);
+    background: #FFFFFF;
+    box-shadow: 4px 4px 0 var(--analytics-ink);
+    position: relative;
+    overflow: hidden;
+}
+
+.analytics-metric-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; /* Увеличили */
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    color: var(--analytics-muted);
+}
+
+.analytics-metric-value {
+    margin-top: 14px;
+    font-size: clamp(32px, 4vw, 46px); /* Увеличили */
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -1.5px;
+    position: relative;
+    z-index: 2;
+}
+
+.analytics-metric-help {
+    margin-top: auto;
+    padding-top: 14px;
+    color: var(--analytics-muted);
+    font-size: 13px; /* Увеличили */
+    line-height: 1.5;
+}
+
+/* Цветовое выделение карточек конверсии */
+.analytics-metric-card--success {
+    background: #E8FFF9;
+    border-color: #0d8f87;
+}
+.analytics-metric-card--success .analytics-metric-value {
+    color: #0d8f87;
+}
+
+.analytics-metric-card--danger {
+    background: #FFF0EE;
+    border-color: #ff3b30;
+}
+.analytics-metric-card--danger .analytics-metric-value {
+    color: #ff3b30;
+}
+
+/* ============================================================
+   CHARTS
+   ============================================================ */
+
+.analytics-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.analytics-chart-card {
+    min-width: 0;
+    padding: 24px;
+    border: var(--analytics-border);
+    background: #FFFFFF;
+    box-shadow: 4px 4px 0 var(--analytics-ink);
+}
+
+.analytics-chart-heading {
+    margin-bottom: 18px;
+}
+
+.chart-kicker {
+    display: block;
+    margin-bottom: 9px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; /* Увеличили */
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    color: var(--analytics-muted);
+}
+
+.analytics-chart-heading h3 {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 2.2vw, 26px); /* Увеличили */
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+}
+
+.analytics-chart-heading p {
+    margin: 0;
+    max-width: 560px;
+    color: var(--analytics-muted);
+    font-size: 14px; /* Увеличили */
+    line-height: 1.6;
+}
+
+.analytics-chart-container {
+    position: relative;
+    height: 330px;
+    width: 100%;
+}
+
+.analytics-chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ============================================================
+   FEATURE PANEL (КОНВЕРСИЯ)
+   ============================================================ */
+
+.analytics-feature-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1fr;
+    gap: 32px;
+    margin-bottom: 22px;
+    align-items: start;
+}
+
+.analytics-feature-selector {
+    min-width: 0;
+}
+
+.analytics-feature-selector select {
+    margin-top: 9px;
+}
+
+.feature-description {
+    margin-top: 14px;
+    color: var(--analytics-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.analytics-feature-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.feature-stat {
+    min-height: 90px;
+    padding: 16px;
+    border: 1px solid var(--analytics-ink);
+    background: var(--analytics-surface);
+}
+
+.feature-stat span {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--analytics-muted);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.feature-stat strong {
+    display: block;
+    font-size: 19px; /* Увеличили */
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+/* Выделение лучшей группы */
+.feature-stat--best {
+    background: var(--analytics-accent);
+    border: 2px solid var(--analytics-ink);
+    box-shadow: 3px 3px 0 var(--analytics-ink);
+    transform: scale(1.02);
+}
+.feature-stat--best span {
+    color: var(--analytics-ink);
+    font-weight: 700;
+}
+.feature-stat--best strong {
+    font-size: 22px;
+}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+
+.analytics-table-card {
+    margin-bottom: 22px;
+    border: var(--analytics-border);
+    background: #FFFFFF;
+    box-shadow: 4px 4px 0 var(--analytics-ink);
+}
+
+.analytics-table-heading {
+    padding: 22px 22px 18px;
+    border-bottom: 1px solid #D6D6D0;
+}
+
+.analytics-table-heading h3 {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 2.2vw, 26px);
+    letter-spacing: -0.8px;
+}
+
+.analytics-table-heading p {
+    margin: 0;
+    color: var(--analytics-muted);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.analytics-table-wrap {
+    overflow-x: auto;
+}
+
+.analytics-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.analytics-table th {
+    padding: 15px 18px;
+    border-bottom: 2px solid var(--analytics-ink);
+    background: var(--analytics-accent);
+    color: var(--analytics-ink);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px; /* Увеличили */
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.analytics-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #E1E1DA;
+    color: #242424;
+    vertical-align: middle;
+    font-size: 15px; /* Увеличили */
+}
+
+.analytics-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.analytics-table tbody tr:nth-child(even) {
+    background: #F7F7F3;
+}
+
+.analytics-table tbody tr:hover {
+    background: #E8FFFC;
+}
+
+.analytics-table td:first-child {
+    font-weight: 600;
+}
+
+.analytics-table .type-badge {
+    display: inline-flex;
+    padding: 6px 10px;
+    border: 1px solid var(--analytics-ink);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--analytics-ink);
+}
+
+/* ============================================================
+   INSIGHTS (ВЫВОДЫ) - НОВЫЕ СТИЛИ
+   ============================================================ */
+
+.analytics-insights-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.analytics-insight {
+    position: relative;
+    min-height: 190px;
+    padding: 30px 30px 30px 80px; /* Большие отступы */
+    border: var(--analytics-border);
+    background: #FFFFFF;
+    border-left: 8px solid var(--analytics-accent); /* Бирюзовая полоса */
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.analytics-insight:hover {
+    transform: translateY(-2px);
+    box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.12);
+}
+
+.analytics-insight-number {
+    position: absolute;
+    left: 24px;
+    top: 30px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 15px; /* Увеличенный номер */
+    font-weight: 700;
+    color: var(--analytics-ink);
+    background: var(--analytics-surface);
+    padding: 6px 10px;
+}
+
+.analytics-insight p {
+    margin: 0;
+    color: #1A1A1A;
+    font-size: 20px; /* БОЛЬШОЙ ШРИФТ ТЕКСТА */
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* Стиль для автоматического выделения цифр */
+.analytics-highlight {
+    font-weight: 700;
+    color: #0d8f87;
+    background: rgba(13, 143, 135, 0.1);
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   EMPTY / LOADING / RESPONSIVE
+   ============================================================ */
+
+.analytics-empty-panel {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 28px;
+    border: var(--analytics-border);
+    background: #FFFFFF;
+    box-shadow: 4px 4px 0 var(--analytics-ink);
+}
+
+.analytics-empty-number {
+    flex: 0 0 auto;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--analytics-muted);
+}
+
+.analytics-empty-panel h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    letter-spacing: -0.6px;
+}
+
+.analytics-empty-panel p {
+    margin: 0;
+    max-width: 650px;
+    color: var(--analytics-muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.analytics-export-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 49px;
+    margin-top: 10px;
+    padding: 12px 16px;
+    border: var(--analytics-border);
+    background: var(--analytics-accent);
+    color: var(--analytics-ink);
+    font: 700 14px "Space Grotesk", sans-serif;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--analytics-ink);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.analytics-export-button:hover:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--analytics-ink);
+}
+
+.analytics-export-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.analytics-report-hint {
+    margin: 8px 0 0;
+    color: var(--analytics-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+    .analytics-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .analytics-chart-grid { grid-template-columns: 1fr; }
+    .analytics-control-panel { grid-template-columns: 1fr; align-items: start; }
+    .analytics-feature-panel { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 800px) {
+    .analytics-mode-grid { grid-template-columns: 1fr; }
+    .analytics-insights-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+    .analytics-control-section .section-heading,
+    .analytics-mode-section .section-heading,
+    .analytics-section > .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+    .analytics-metric-grid { grid-template-columns: 1fr; }
+    .analytics-chart-card, .analytics-feature-panel, .analytics-table-heading, .analytics-insight { padding: 18px; }
+    .analytics-chart-container { height: 270px; }
+    .analytics-feature-stats { grid-template-columns: 1fr; }
+    .analytics-table th, .analytics-table td { padding: 12px; }
+    .analytics-empty-panel { align-items: flex-start; flex-direction: column; }
+}
+
+/* Значок разворота для технической информации */
+.analytics-details summary {
+    position: relative;
+    padding-right: 40px;
+}
+
+.analytics-details summary::after {
+    content: "+";
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--analytics-ink);
+}
+
+.analytics-details[open] summary::after {
+    content: "−";
+}
+
+/* ============================================================
+   БЛОК "ТЕХНИЧЕСКАЯ ИНФОРМАЦИЯ"
+   ============================================================ */
+
+.analytics-details {
+    border: var(--analytics-border);
+    background: #FFFFFF;
+    box-shadow: 4px 4px 0 var(--analytics-ink);
+    margin-top: 40px; /* Отделяем от выводов */
+}
+
+.analytics-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    cursor: pointer;
+    list-style: none;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 1px solid transparent; /* Линия появится при открытии */
+}
+
+/* Убираем стандартную стрелку браузера */
+.analytics-details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Плюс/минус сразу после текста */
+.analytics-details summary::after {
+    content: "+";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-left: auto; /* Прижимаем к правому краю, но внутри блока */
+    font-family: "JetBrains Mono", monospace;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--analytics-ink);
+    background: var(--analytics-surface);
+    border: 1px solid var(--analytics-ink);
+    transition: background 0.2s ease;
+}
+
+.analytics-details[open] summary {
+    border-bottom: 1px solid #D6D6D0; /* Разделительная линия при открытии */
+}
+
+.analytics-details[open] summary::after {
+    content: "−";
+    background: var(--analytics-accent); /* Красим кнопку в бирюзовый при открытии */
+}
+
+/* Внутренний отступ для контента */
+.analytics-details-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 24px;
+}
+
+.analytics-details-body .analytics-chart-card,
+.analytics-details-body .analytics-table-card {
+    margin: 0;
+}

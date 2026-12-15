@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прогнозы пользователей — NAVUKOUKA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="templatemo-axis-industrial.css">
+    <link rel="stylesheet" href="css/users.css">
+    <link rel="stylesheet" href="css/admin-predictions.css">
+
+    <script src="js/admin-predictions.js?v=2" defer></script>
+</head>
+
+<body class="train-page users-page admin-predictions-page">
+
+<header class="train-header">
+    <a href="index.html" class="train-logo">
+        <span class="train-logo-mark">N</span>
+        <span>NAVUKOUKA</span>
+    </a>
+
+    <nav class="train-nav">
+        <span class="admin-nav-label">
+            <span class="status-dot"></span>
+            Панель администратора
+        </span>
+        <a href="users.html">Пользователи</a>
+        <a href="admin-predictions.html" class="active">Прогнозы</a>
+        <a href="admin-models.html">Модели</a>
+        <button class="nav-logout" id="logoutButton" type="button">
+            Выйти
+        </button>
+    </nav>
+</header>
+
+<main class="train-container users-container">
+
+    <section class="users-intro">
+        <div class="intro-copy">
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                ADMINISTRATION / PREDICTION LOG
+            </div>
+
+            <h1>Прогнозы<br>пользователей<span class="accent-dot">.</span></h1>
+
+            <p>
+                Все прогнозы, выполненные пользователями системы:
+                кто, когда, по какой модели и сколько записей обработано.
+            </p>
+        </div>
+
+        <div class="intro-number">
+            <span class="intro-number-label">CONTROL PANEL</span>
+            <span class="intro-number-value">02</span>
+            <span class="intro-number-caption">PREDICTION LOG</span>
+        </div>
+    </section>
+
+    <section class="users-stats">
+        <article class="stat-card">
+            <span class="stat-label">ВСЕГО ПРОГНОЗОВ</span>
+            <strong class="stat-value" id="totalPredictions">—</strong>
+            <span class="stat-description">Записей в журнале</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">НА СТРАНИЦЕ</span>
+            <strong class="stat-value" id="visiblePredictions">—</strong>
+            <span class="stat-description">Показано сейчас</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">ПАКЕТНЫХ</span>
+            <strong class="stat-value" id="batchPredictions">—</strong>
+            <span class="stat-description">На этой странице</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">ОБРАБОТАНО ЗАПИСЕЙ</span>
+            <strong class="stat-value" id="processedRecords">—</strong>
+            <span class="stat-description">На этой странице</span>
+        </article>
+    </section>
+
+    <section class="users-section">
+        <div class="section-heading">
+            <div>
+                <span class="step-number">01 / LOG</span>
+                <h2>Журнал прогнозов</h2>
+                <p>Просмотр прогнозов всех пользователей.</p>
+            </div>
+
+            <button class="refresh-button" id="refreshButton" type="button">
+                <span class="refresh-icon">↻</span>
+                Обновить
+            </button>
+        </div>
+
+        <div class="users-toolbar admin-predictions-toolbar">
+            <div class="search-field">
+                <label for="searchInput">ПОИСК ПО ПОЛЬЗОВАТЕЛЮ</label>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Введите имя пользователя..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <button class="reset-button" id="resetFiltersButton" type="button">
+                Сбросить
+            </button>
+        </div>
+
+        <div class="users-table-wrapper">
+            <table class="users-table admin-predictions-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>ПОЛЬЗОВАТЕЛЬ</th>
+                        <th>ДАТА</th>
+                        <th>МОДЕЛЬ</th>
+                        <th>ТИП</th>
+                        <th>ОБРАБОТАНО</th>
+                    </tr>
+                </thead>
+
+                <tbody id="predictionsTableBody">
+                    <tr>
+                        <td colspan="6" class="table-message">
+                            Загрузка прогнозов...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="emptyState" class="admin-predictions-empty" hidden>
+            <div class="analytics-empty-number">00</div>
+            <div>
+                <h3>Прогнозов пока нет</h3>
+                <p>Как только пользователи начнут выполнять прогнозы, они появятся в этом журнале.</p>
+            </div>
+        </div>
+
+        <div class="table-footer">
+            <span id="tableInfo">Ожидание данных...</span>
+
+            <div class="pagination">
+                <button id="prevPageButton" type="button" disabled>
+                    ← Назад
+                </button>
+
+                <span id="pageInfo">Страница 1</span>
+
+                <button id="nextPageButton" type="button" disabled>
+                    Далее →
+                </button>
+            </div>
+        </div>
+
+        <div class="users-message" id="predictionsMessage" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="users-footer">
+        <span>NAVUKOUKA / ADMINISTRATOR INTERFACE</span>
+        <span>PREDICTION LOG SYSTEM</span>
+    </footer>
+
+</main>
+
+</body>
+</html>

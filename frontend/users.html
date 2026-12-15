@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление пользователями — NAVUKOUKA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="templatemo-axis-industrial.css">
+    <link rel="stylesheet" href="css/users.css">
+
+    <script src="js/users.js?v=101" defer></script>
+</head>
+
+<body class="train-page users-page">
+
+<header class="train-header">
+    <a href="index.html" class="train-logo">
+        <span class="train-logo-mark">N</span>
+        <span>NAVUKOUKA</span>
+    </a>
+
+    <nav class="train-nav">
+        <span class="admin-nav-label">
+            <span class="status-dot"></span>
+            Панель администратора
+        </span>
+        <a href="users.html">Пользователи</a>
+        <a href="admin-predictions.html" class="active">Прогнозы</a>
+        <a href="admin-models.html">Модели</a>
+        <button class="nav-logout" id="logoutButton" type="button">
+            Выйти
+        </button>
+    </nav>
+</header>
+
+<main class="train-container users-container">
+
+    <!-- INTRO -->
+    <section class="users-intro">
+        <div class="intro-copy">
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                ADMINISTRATION / USER CONTROL
+            </div>
+
+            <h1>Управление<br>пользователями<span class="accent-dot">.</span></h1>
+
+            <p>
+                Управление учётными записями, ролями и доступом
+                пользователей к системе NAVUKOUKA.
+            </p>
+        </div>
+
+        <div class="intro-number">
+            <span class="intro-number-label">CONTROL PANEL</span>
+            <span class="intro-number-value">01</span>
+            <span class="intro-number-caption">USER MANAGEMENT</span>
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="users-stats">
+        <article class="stat-card">
+            <span class="stat-label">ВСЕГО ПОЛЬЗОВАТЕЛЕЙ</span>
+            <strong class="stat-value" id="totalUsers">—</strong>
+            <span class="stat-description">Записей в выборке</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">АКТИВНЫЕ</span>
+            <strong class="stat-value" id="activeUsers">—</strong>
+            <span class="stat-description">Доступ разрешён</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">ЗАБЛОКИРОВАННЫЕ</span>
+            <strong class="stat-value" id="blockedUsers">—</strong>
+            <span class="stat-description">Доступ ограничен</span>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">АДМИНИСТРАТОРЫ</span>
+            <strong class="stat-value" id="adminUsers">—</strong>
+            <span class="stat-description">Роль admin</span>
+        </article>
+    </section>
+
+    <!-- USERS -->
+    <section class="users-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="step-number">01 / DATABASE</span>
+                <h2>База пользователей</h2>
+                <p>Просмотр и управление зарегистрированными аккаунтами.</p>
+            </div>
+
+            <button class="refresh-button" id="refreshButton" type="button">
+                <span class="refresh-icon">↻</span>
+                Обновить
+            </button>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="users-toolbar">
+            <div class="search-field">
+                <label for="searchInput">ПОИСК ПО ИМЕНИ</label>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Введите имя пользователя..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="filter-field">
+                <label for="roleFilter">РОЛЬ</label>
+                <select id="roleFilter">
+                    <option value="">Все роли</option>
+                    <option value="user">Пользователь</option>
+                    <option value="admin">Администратор</option>
+                </select>
+            </div>
+
+            <div class="filter-field">
+                <label for="statusFilter">СТАТУС</label>
+                <select id="statusFilter">
+                    <option value="">Все статусы</option>
+                    <option value="true">Активные</option>
+                    <option value="false">Заблокированные</option>
+                </select>
+            </div>
+
+            <button class="reset-button" id="resetFiltersButton" type="button">
+                Сбросить
+            </button>
+        </div>
+
+        <!-- TABLE -->
+        <div class="users-table-wrapper">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>ПОЛЬЗОВАТЕЛЬ</th>
+                        <th>РОЛЬ</th>
+                        <th>СТАТУС</th>
+                        <th>ДЕЙСТВИЯ</th>
+                    </tr>
+                </thead>
+
+                <tbody id="usersTableBody">
+                    <tr>
+                        <td colspan="5" class="table-message">
+                            Загрузка пользователей...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer">
+            <span id="tableInfo">Ожидание данных...</span>
+
+            <div class="pagination">
+                <button id="prevPageButton" type="button" disabled>
+                    ← Назад
+                </button>
+
+                <span id="pageInfo">Страница 1</span>
+
+                <button id="nextPageButton" type="button" disabled>
+                    Далее →
+                </button>
+            </div>
+        </div>
+
+        <div class="users-message" id="usersMessage" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="users-footer">
+        <span>NAVUKOUKA / ADMINISTRATOR INTERFACE</span>
+        <span>USER MANAGEMENT SYSTEM</span>
+    </footer>
+
+</main>
+
+</body>
+</html>
