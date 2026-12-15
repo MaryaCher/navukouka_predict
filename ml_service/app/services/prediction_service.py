@@ -5,7 +5,9 @@ import pandas as pd
 from app.core.config import settings
 from app.storage.model_storage import ModelStorage
 
+
 #загрузка модели
+
 class PredictionService:
     def __init__(
         self,
