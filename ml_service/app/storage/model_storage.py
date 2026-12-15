@@ -11,7 +11,6 @@ class ModelStorage:
         self.models_dir = Path(models_dir)
         self.models_dir.mkdir(parents=True, exist_ok=True)
 
-        # Пути для совместимости с существующей моделью.
         self.model_path = self.models_dir / "catboost_model.cbm"
         self.metadata_path = self.models_dir / "model_metadata.json"
 
@@ -49,7 +48,7 @@ class ModelStorage:
             model_path = model_dir / "model.cbm"
             metadata_path = model_dir / "metadata.json"
         else:
-            # Сначала используем старую модель, если она существует.
+            # сначала используем старую модель, если она существует
             if self.model_path.exists() and self.metadata_path.exists():
                 model_path = self.model_path
                 metadata_path = self.metadata_path
@@ -107,7 +106,7 @@ class ModelStorage:
         return model, metadata
 
     def _get_model_dir(self, model_id: str) -> Path:
-        """Возвращает каталог модели, не допуская выхода за models_dir."""
+
         if (
             not model_id
             or any(char not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" for char in model_id)

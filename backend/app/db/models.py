@@ -29,7 +29,6 @@ class Role(Base):
 
 
 class User(Base):
-    """Учётная запись пользователя."""
 
     __tablename__ = "users"
 
@@ -59,7 +58,6 @@ class User(Base):
 
 
 class ModelVersion(Base):
-    """Информация об обученной версии модели."""
 
     __tablename__ = "model_versions"
 
@@ -92,7 +90,6 @@ class ModelVersion(Base):
 
 
 class PredictionBatch(Base):
-    """Один запуск пакетного прогнозирования."""
 
     __tablename__ = "prediction_batches"
 
@@ -130,7 +127,6 @@ class PredictionBatch(Base):
 
 
 class PredictionHistory(Base):
-    """История одиночных и пакетных прогнозов."""
 
     __tablename__ = "prediction_history"
 

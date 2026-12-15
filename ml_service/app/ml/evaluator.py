@@ -17,7 +17,6 @@ def evaluate_model(
     probabilities: Any,
     threshold: float = 0.5,
 ) -> dict[str, Any]:
-    """Вычисляет метрики качества бинарной классификации."""
     y_true = np.asarray(y_true, dtype=int)
     probabilities = np.asarray(probabilities, dtype=float)
     predictions = (probabilities >= threshold).astype(int)

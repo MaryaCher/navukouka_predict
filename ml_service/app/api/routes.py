@@ -11,7 +11,7 @@ from app.services.validation_service import DatasetValidationError
 
 router = APIRouter()
 
-MAX_FILE_SIZE = 20 * 1024 * 1024  # 20 МБ
+MAX_FILE_SIZE = 20 * 1024 * 1024  #20 МБ
 
 
 class PredictionRequest(BaseModel):

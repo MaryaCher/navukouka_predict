@@ -172,6 +172,7 @@ async def predict(
     ml_model_id = None
     selected_model: ModelVersion | None = None
 
+    #проверка принадлежности модели пользователю
     if request.model_version_id is not None:
         selected_model = db.scalar(
             select(ModelVersion).where(
@@ -192,15 +193,14 @@ async def predict(
         ml_model_id = selected_model.version
 
     try:
+        #вызов млки
         result = await get_prediction(request.user_data, model_id=ml_model_id)
     except RuntimeError as error:
         raise HTTPException(503, str(error)) from error
 
-    # Определяем, какая модель реально использовалась
     if selected_model is not None:
         actual_model_version_id = selected_model.id
 
-        # Если ML вернул другую — это ошибка ML-сервиса
         ml_returned_id = result.get("model_id")
         if ml_returned_id is not None and str(ml_returned_id) != ml_model_id:
             raise HTTPException(
@@ -292,10 +292,8 @@ async def train_user_model(
         dataset_path = model_dir / "training_data.csv"
 
         try:
-            # Создаём папку конкретной модели.
             model_dir.mkdir(parents=True, exist_ok=True)
 
-            # Сохраняем исходный CSV, на котором обучалась модель.
             dataset_path.write_bytes(contents)
 
             record = ModelVersion(
@@ -462,7 +460,6 @@ async def create_batch_prediction(
             detail="Загрузите файл с расширением .csv.",
         )
 
-    # --- Проверка выбранной модели ДО обработки файла ---
     selected_model: ModelVersion | None = None
     ml_model_id: str | None = None
 
@@ -582,7 +579,6 @@ async def create_batch_prediction(
                 detail="ML-сервис вернул некорректное количество результатов.",
             )
 
-        # --- Определяем, какая модель реально использовалась ---
         ml_model_ids = {
             str(result["model_id"])
             for result in results
@@ -599,8 +595,6 @@ async def create_batch_prediction(
                 detail="ML-сервис использовал разные версии модели в одном пакете.",
             )
 
-        # Если модель была выбрана пользователем — используем её.
-        # Если нет — доверяем тому, что вернул ML-сервис.
         if selected_model is not None:
             actual_model_version_id: int | None = selected_model.id
 
@@ -630,7 +624,6 @@ async def create_batch_prediction(
 
         batch.model_version_id = actual_model_version_id
 
-        # Добавляем исходные данные CSV к каждому результату
         enriched_results = [
             {
                 **result,
@@ -697,17 +690,14 @@ def get_all_users(
 ):
     query = db.query(User).options(joinedload(User.role))
 
-    # Поиск по имени пользователя
     if search:
         query = query.filter(
             User.username.ilike(f"%{search.strip()}%")
         )
 
-    # Фильтр по роли
     if role:
         query = query.join(User.role).filter(Role.name == role)
 
-    # Фильтр по статусу
     if is_active is not None:
         query = query.filter(User.is_active == is_active)
 
@@ -786,14 +776,12 @@ def update_user_status(
             detail="Пользователь не найден.",
         )
 
-    # Администратор не может заблокировать сам себя
     if user.id == admin.id and not data.is_active:
         raise HTTPException(
             status_code=400,
             detail="Нельзя заблокировать собственную учётную запись.",
         )
 
-    # Нельзя заблокировать последнего активного администратора
     if (
         not data.is_active
         and user.role
@@ -860,14 +848,12 @@ def update_user_role(
             detail=f"Роль '{data.role}' не найдена в базе данных.",
         )
 
-    # Администратор не может понизить собственную роль
     if user.id == admin.id and data.role != "admin":
         raise HTTPException(
             status_code=400,
             detail="Нельзя изменить собственную роль администратора.",
         )
 
-    # Не позволяем убрать роль у последнего активного администратора
     if (
         user.role
         and user.role.name == "admin"
@@ -924,14 +910,12 @@ def delete_user(
             detail="Пользователь не найден.",
         )
 
-    # Нельзя удалить себя
     if user.id == admin.id:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Нельзя удалить собственную учётную запись.",
         )
 
-    # Нельзя удалить последнего активного админа
     if user.role and user.role.name == "admin" and user.is_active:
         active_admins = (
             db.query(User)
@@ -950,7 +934,6 @@ def delete_user(
             )
 
     try:
-        # Удаляем связанные записи, чтобы не упасть на FOREIGN KEY
         db.query(PredictionHistory).filter(
             PredictionHistory.user_id == user.id
         ).delete(synchronize_session=False)
@@ -986,17 +969,9 @@ def get_all_predictions(
     limit: int = Query(default=50, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
 ):
-    """
-    Журнал прогнозов всех пользователей.
-
-    - Одиночный прогноз — одна строка (PredictionHistory с batch_id = NULL).
-    - Пакетный прогноз — одна строка на весь пакет (PredictionBatch),
-      без дробления на отдельные записи.
-    """
 
     search_pattern = f"%{search.strip()}%" if search else None
 
-    # ---------- Одиночные прогнозы ----------
     single_query = (
         db.query(PredictionHistory, User, ModelVersion)
         .join(User, PredictionHistory.user_id == User.id)
@@ -1032,7 +1007,6 @@ def get_all_predictions(
         for record, user, model in single_rows
     ]
 
-    # ---------- Пакетные прогнозы ----------
     batch_query = (
         db.query(PredictionBatch, User, ModelVersion)
         .join(User, PredictionBatch.user_id == User.id)
@@ -1067,7 +1041,6 @@ def get_all_predictions(
         for batch, user, model in batch_rows
     ]
 
-    # ---------- Объединяем, сортируем по дате, пагинируем ----------
     combined = single_items + batch_items
     combined.sort(key=lambda item: item["created_at"], reverse=True)
 
@@ -1107,12 +1080,6 @@ def get_all_models(
     limit: int = Query(default=50, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
 ):
-    """
-    Список всех обученных моделей системы.
-
-    Возвращает: пользователя-владельца, версию, целевую переменную,
-    статус, метрики качества и дату создания.
-    """
 
     query = (
         db.query(ModelVersion, User)

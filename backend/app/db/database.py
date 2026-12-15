@@ -22,14 +22,11 @@ SessionLocal = sessionmaker(
 
 
 class Base(DeclarativeBase):
-    """Базовый класс для всех моделей SQLAlchemy."""
-
     pass
 
 
 def get_db() -> Generator[Session, None, None]:
-    """Создаёт сессию БД на время обработки HTTP-запроса."""
-
+#создание бд сессии
     db = SessionLocal()
     try:
         yield db

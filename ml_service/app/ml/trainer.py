@@ -62,7 +62,7 @@ class ModelTrainer:
         categorical_features: list[str],
     ) -> pd.DataFrame:
         dataframe = dataframe.copy()
-
+        #заполнение пропусков
         for column in numerical_features:
             dataframe[column] = pd.to_numeric(
                 dataframe[column],
@@ -198,7 +198,6 @@ class ModelTrainer:
         y_true: pd.Series,
         probabilities: np.ndarray,
     ) -> float:
-        """Подбирает порог по Accuracy на валидационной выборке."""
         thresholds = np.arange(0.20, 0.801, 0.01)
 
         best_threshold = 0.5
@@ -214,8 +213,6 @@ class ModelTrainer:
                 predictions,
             )
 
-            # При равной Accuracy предпочитаем порог,
-            # который ближе к стандартному значению 0.5.
             if (
                 accuracy > best_accuracy
                 or (
@@ -246,7 +243,7 @@ class ModelTrainer:
             raise ValueError(
                 "Целевая колонка содержит пропуски."
             )
-
+        #отделяет признаки от целевой переменной
         X = dataframe.drop(
             columns=[target_column]
         ).copy()
@@ -353,7 +350,6 @@ class ModelTrainer:
             verbose=False,
         )
 
-        # Сначала выбираем порог исключительно на validation.
         validation_probabilities = model.predict_proba(
             X_validation
         )[:, 1]
@@ -363,7 +359,6 @@ class ModelTrainer:
             validation_probabilities,
         )
 
-        # Тестовую выборку используем только для оценки.
         test_probabilities = model.predict_proba(
             X_test
         )[:, 1]

@@ -5,7 +5,7 @@ import pandas as pd
 from app.core.config import settings
 from app.storage.model_storage import ModelStorage
 
-
+#загрузка модели
 class PredictionService:
     def __init__(
         self,
@@ -29,10 +29,6 @@ class PredictionService:
             "features"
         ]
 
-        # -----------------------------------------------------
-        # Проверяем обязательные признаки
-        # -----------------------------------------------------
-
         missing_features = [
             feature
             for feature in features
@@ -45,10 +41,6 @@ class PredictionService:
                 + ", ".join(missing_features)
             )
 
-        # -----------------------------------------------------
-        # Создаём DataFrame
-        # -----------------------------------------------------
-
         dataframe = pd.DataFrame(
             [
                 {
@@ -58,6 +50,7 @@ class PredictionService:
             ]
         )
 
+        #предобработка
         numerical_features = self.metadata.get(
             "numerical_features",
             [],
@@ -67,10 +60,6 @@ class PredictionService:
             "categorical_features",
             [],
         )
-
-        # -----------------------------------------------------
-        # Обрабатываем числовые признаки
-        # -----------------------------------------------------
 
         for feature in numerical_features:
             dataframe[feature] = pd.to_numeric(
@@ -84,20 +73,12 @@ class PredictionService:
                     "содержать числовое значение."
                 )
 
-        # -----------------------------------------------------
-        # Обрабатываем категориальные признаки
-        # -----------------------------------------------------
-
         for feature in categorical_features:
             dataframe[feature] = (
                 dataframe[feature]
                 .fillna("__MISSING__")
                 .astype(str)
             )
-
-        # -----------------------------------------------------
-        # Prediction
-        # -----------------------------------------------------
 
         probabilities = (
             self.model.predict_proba(
@@ -119,10 +100,6 @@ class PredictionService:
         prediction = int(
             probability >= threshold
         )
-
-        # -----------------------------------------------------
-        # Определяем название класса
-        # -----------------------------------------------------
 
         class_mapping = self.metadata.get(
             "class_mapping",

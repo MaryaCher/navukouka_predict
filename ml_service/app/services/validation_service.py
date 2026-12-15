@@ -3,14 +3,13 @@ import pandas as pd
 
 
 class DatasetValidationError(Exception):
-    """Ошибка проверки входного датасета."""
+    """Ошибка проверки входного датасета"""
 
 
 def validate_training_dataset(
     dataframe: pd.DataFrame,
     target_column: str,
 ) -> None:
-    """Проверяет данные перед обучением модели."""
 
     if dataframe.empty:
         raise DatasetValidationError(
@@ -56,7 +55,6 @@ def validate_prediction_dataset(
     dataframe: pd.DataFrame,
     required_features: list[str],
 ) -> None:
-    """Проверяет данные перед прогнозированием."""
 
     if dataframe.empty:
         raise DatasetValidationError(

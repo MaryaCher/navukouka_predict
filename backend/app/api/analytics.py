@@ -13,12 +13,6 @@ from app.services.pdf_report import build_analytics_report
 
 router = APIRouter()
 
-
-# ============================================================
-# HELPERS
-# ============================================================
-
-
 def detect_feature_type(series: pd.Series) -> str:
     if pd.api.types.is_numeric_dtype(series):
         return "numeric"
@@ -64,11 +58,6 @@ def detect_positive_class(series: pd.Series) -> str:
         return sorted(values)[-1]
 
     return values[0]
-
-
-# ============================================================
-# FEATURE ANALYSIS
-# ============================================================
 
 
 def analyze_categorical_feature(
@@ -189,12 +178,6 @@ def analyze_numeric_feature(
         "bins": result,
     }
 
-
-# ============================================================
-# PREDICTIONS
-# ============================================================
-
-
 def analyze_predictions(
     predictions: list[PredictionHistory],
 ) -> dict[str, Any]:
@@ -263,11 +246,6 @@ def analyze_predictions(
         "segments": [],
         "calibration": [],
     }
-
-
-# ============================================================
-# SEGMENTS
-# ============================================================
 
 
 def build_segments(
@@ -355,22 +333,10 @@ def build_segments(
     return segments[:top_n]
 
 
-# ============================================================
-# CALIBRATION
-# ============================================================
-
-
 def build_calibration(
     predictions: list[PredictionHistory],
     min_count: int = 30,
 ) -> list[dict[str, Any]]:
-    """
-    Считает фактическую конверсию по децилям прогноза.
-
-    Работает только если у прогнозов сохранена фактическая метка
-    в поле actual_target. Если поле отсутствует или пустое —
-    возвращает пустой список, и фронт скрывает блок.
-    """
 
     rows = []
 
@@ -431,11 +397,6 @@ def build_calibration(
     return result
 
 
-# ============================================================
-# INSIGHTS
-# ============================================================
-
-
 def build_insights(
     dataframe: pd.DataFrame,
     target_series: pd.Series,
@@ -456,14 +417,14 @@ def build_insights(
         total_positive / total_rows * 100 if total_rows else 0
     )
 
-    # 1. Базовая конверсия.
+    # базовая конверсия
     insights.append(
         f"Целевое действие совершили {total_positive} "
         f"из {total_rows} пользователей "
         f"({base_conversion:.1f}%). Это базовый уровень конверсии."
     )
 
-    # 2. Лучший сегмент.
+    # лучший сегмент
     best_category = None
 
     for feature_name, analysis in features_analysis.items():
@@ -508,7 +469,7 @@ def build_insights(
                 f"Разрыв со средним небольшой."
             )
 
-    # 3. Худший сегмент.
+    # худший сегмент
     worst_category = None
 
     for feature_name, analysis in features_analysis.items():
@@ -543,7 +504,7 @@ def build_insights(
             f"Воздействие на эту группу, вероятно, нецелесообразно."
         )
 
-    # 4. Прогнозы.
+    # прогнозы
     if prediction_analysis["total"] > 0:
         distribution = prediction_analysis["probability_distribution"]
         total_pred = sum(item["count"] for item in distribution)
@@ -578,7 +539,7 @@ def build_insights(
             "рекомендации по сегментам."
         )
 
-    # 5. Калибровка.
+    # калибровка
     calibration = prediction_analysis.get("calibration") or []
 
     if len(calibration) >= 5:
@@ -600,11 +561,6 @@ def build_insights(
             )
 
     return insights
-
-
-# ============================================================
-# ENDPOINT
-# ============================================================
 
 
 @router.get("/models/{model_db_id}/analytics")
@@ -674,7 +630,6 @@ def get_model_analytics(
             ),
         )
 
-    # Target
     target_series = dataframe[target_column]
     positive_class = detect_positive_class(target_series)
 
@@ -690,7 +645,6 @@ def get_model_analytics(
         for value, count in target_counts.items()
     ]
 
-    # Columns info
     feature_columns = [
         column
         for column in dataframe.columns
@@ -715,7 +669,6 @@ def get_model_analytics(
             }
         )
 
-    # Features analysis
     features_analysis = {}
 
     for column in feature_columns:
@@ -736,7 +689,6 @@ def get_model_analytics(
                 positive_class=positive_class,
             )
 
-    # Predictions
     predictions = (
         db.query(PredictionHistory)
         .filter(
@@ -758,7 +710,6 @@ def get_model_analytics(
         predictions=predictions,
     )
 
-    # Insights
     insights = build_insights(
         dataframe=dataframe,
         target_series=target_series,
@@ -798,11 +749,6 @@ def get_model_analytics_report(
     current_user: User = Depends(require_user),
     db: Session = Depends(get_db),
 ):
-    """
-    Формирует PDF-отчёт по модели: метрики качества + результаты
-    прогнозирования (включая таблицу «профиль → вероятность → класс»).
-    Если нет ни метрик, ни прогнозов — 422.
-    """
 
     data = get_model_analytics(
         model_db_id=model_db_id,
@@ -823,7 +769,6 @@ def get_model_analytics_report(
             ),
         )
 
-    # --- Забираем сами прогнозы для таблицы «профиль → вероятность» ---
     prediction_records = (
         db.query(PredictionHistory)
         .filter(

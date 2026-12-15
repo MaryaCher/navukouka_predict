@@ -18,16 +18,9 @@ from reportlab.platypus import (
     TableStyle,
 )
 
-# ============================================================
-# FONTS
-# ============================================================
-
 FONT_CANDIDATES = [
-    # Windows — Arial (есть всегда, поддерживает кириллицу)
     (Path("C:/Windows/Fonts/arial.ttf"), Path("C:/Windows/Fonts/arialbd.ttf")),
-    # Windows — Times New Roman
     (Path("C:/Windows/Fonts/times.ttf"), Path("C:/Windows/Fonts/timesbd.ttf")),
-    # Linux — DejaVu
     (
         Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
         Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
@@ -51,10 +44,6 @@ def _register_fonts() -> tuple[str, str]:
 
     return "Helvetica", "Helvetica-Bold"
 
-
-# ============================================================
-# HELPERS
-# ============================================================
 
 def _format_number(value: Any) -> str:
     if value is None:
@@ -80,19 +69,10 @@ def _format_percent(value: Any) -> str:
     return f"{number:.2f}%"
 
 
-# ============================================================
-# BUILD REPORT
-# ============================================================
-
 def build_analytics_report(
     data: dict[str, Any],
     predictions_list: list[dict[str, Any]] | None = None,
 ) -> bytes:
-    """
-    Принимает dict от get_model_analytics и (опционально) список
-    прогнозов для таблицы «профиль → вероятность → класс».
-    Возвращает PDF в виде bytes.
-    """
 
     font_regular, font_bold = _register_fonts()
 
@@ -158,7 +138,6 @@ def build_analytics_report(
     predictions = data.get("predictions") or {}
     insights = data.get("insights") or []
 
-    # ---------- Титул ----------
     story.append(Paragraph("Отчёт по модели", title_style))
     story.append(
         Paragraph(
@@ -182,7 +161,6 @@ def build_analytics_report(
     )
     story.append(Spacer(1, 8))
 
-    # ---------- Метрики качества ----------
     metrics = model.get("metrics") or {}
 
     story.append(Paragraph("Показатели качества модели", h2_style))
@@ -216,7 +194,6 @@ def build_analytics_report(
 
     story.append(Spacer(1, 6))
 
-    # ---------- Датасет ----------
     story.append(Paragraph("Обучающий датасет", h2_style))
 
     dataset_rows = [
@@ -245,7 +222,6 @@ def build_analytics_report(
 
     story.append(Spacer(1, 6))
 
-    # ---------- Результаты прогнозирования (сводка) ----------
     story.append(Paragraph("Результаты прогнозирования", h2_style))
 
     total_predictions = predictions.get("total", 0)
@@ -316,7 +292,6 @@ def build_analytics_report(
 
     story.append(Spacer(1, 6))
 
-    # ---------- Топ-5 признаков ----------
     if features:
         story.append(Paragraph("Конверсия по признакам (топ-5)", h2_style))
 
@@ -358,7 +333,6 @@ def build_analytics_report(
 
     story.append(PageBreak())
 
-    # ---------- Выводы ----------
     story.append(Paragraph("Автоматические выводы", h2_style))
 
     if insights:
@@ -375,7 +349,6 @@ def build_analytics_report(
             )
         )
 
-    # ---------- Прогнозы: профиль → вероятность → класс ----------
     if predictions_list:
         story.append(Spacer(1, 12))
         story.append(
@@ -390,7 +363,6 @@ def build_analytics_report(
         )
         story.append(Spacer(1, 6))
 
-        # Стили для ячеек
         cell_style = ParagraphStyle(
             "Cell",
             parent=body_style,
@@ -447,15 +419,13 @@ def build_analytics_report(
                 ]
             )
 
-        # Ширины под альбомную A4 (297mm) с полями 15mm с каждой стороны
-        # Доступно: 297 - 30 = 267 mm. С запасом — 265 mm.
         col_widths = [
-            12 * mm,  # #
-            32 * mm,  # Дата
-            165 * mm,  # Профиль
-            28 * mm,  # Вероятность
-            18 * mm,  # Класс
-        ]  # = 255 mm
+            12 * mm,
+            32 * mm,
+            165 * mm,
+            28 * mm,
+            18 * mm,
+        ]
 
         table = Table(rows, colWidths=col_widths, repeatRows=1)
         table.setStyle(

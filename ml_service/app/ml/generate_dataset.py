@@ -5,10 +5,10 @@ import pandas as pd
 
 
 def generate_dataset(
-        n_users: int = 15000,  # Еще больше данных для надежности
-        random_state: int = 777,  # Новый seed (данные будут другими)
+        n_users: int = 15000,
+        random_state: int = 777,
 ) -> pd.DataFrame:
-    """Генерирует синтетические данные для тестирования ML-модели."""
+
 
     if n_users < 100:
         raise ValueError("Необходимо не менее 100 записей.")
@@ -118,10 +118,8 @@ if __name__ == "__main__":
     output_dir = project_dir / "data"
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # Генерируем 15 000 записей с новым seed
     dataset = generate_dataset(n_users=15000, random_state=777)
 
-    # Сохраняем под новым именем, чтобы не затереть старые файлы
     output_path = output_dir / "users_dataset_v3.csv"
 
     dataset.to_csv(output_path, index=False, encoding="utf-8-sig")
