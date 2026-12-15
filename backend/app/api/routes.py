@@ -133,11 +133,12 @@ def login(
         data.password,
         user.password_hash,
     ):
+        logger.warning("Login failed: username=%s", data.username)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Неверное имя пользователя или пароль",
         )
-        logger.warning("Login failed: username=%s", data.username)
+
 
     if not user.is_active:
         raise HTTPException(
@@ -232,7 +233,12 @@ async def predict(
         probability=float(result["probability"]),
         prediction=int(result["prediction"]),
     )
-    logger.info("Predict: user_id=%s model_id=%s prob=%.3f", ...)
+    logger.info(
+        "Predict: user_id=%s model_id=%s prob=%.3f",
+        current_user.id,
+        ml_model_id,
+        float(result["probability"]),
+    )
     try:
         db.add(history)
         db.commit()
@@ -310,7 +316,12 @@ async def train_user_model(
                 target_column=result["target_column"],
                 status="ready",
             )
-            logger.info("Train: user_id=%s target=%s accepted=%s", ...)
+            logger.info(
+                "Train: user_id=%s target=%s accepted=%s",
+                current_user.id,
+                target_column,
+                result.get("model_accepted"),
+            )
             db.add(record)
             db.commit()
             db.refresh(record)
@@ -546,7 +557,12 @@ async def create_batch_prediction(
             successful_records=0,
             failed_records=0,
         )
-        logger.info("Batch: user_id=%s records=%d status=%s", ...)
+        logger.info(
+            "Batch: user_id=%s records=%d status=%s",
+            current_user.id,
+            len(records),
+            batch.status,
+        )
         db.add(batch)
         db.commit()
         db.refresh(batch)
